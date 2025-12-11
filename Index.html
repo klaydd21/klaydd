@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --accent-color: #ff6b6b;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --text-color: #2d3436;
+            --bg-gradient-start: #667eea;
+            --bg-gradient-end: #764ba2;
+            --card-bg: white;
+            --sidebar-bg-start: #1a1a2e;
+            --sidebar-bg-end: #16213e;
+        }
+
+        [data-theme="dark"] {
+            --light-color: #2d3436;
+            --text-color: #e0e0e0;
+            --bg-gradient-start: #1a1a2e;
+            --bg-gradient-end: #16213e;
+            --card-bg: #2d3436;
+            --dark-color: #e0e0e0;
+            --sidebar-bg-start: #0f0f1e;
+            --sidebar-bg-end: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            color: var(--text-color);
+            line-height: 1.7;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .resume-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(106, 17, 203, 0.4);
+            transition: all 0.3s;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-3px) rotate(20deg);
+            box-shadow: 0 12px 35px rgba(106, 17, 203, 0.5);
+        }
+
+        .left-container {
+            flex: 0 0 400px;
+            background: linear-gradient(180deg, var(--sidebar-bg-start) 0%, var(--sidebar-bg-end) 100%);
+            border-radius: 20px;
+            padding: 50px 40px;
+            color: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+        }
+
+        .right-container {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 50px 60px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 70px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 5px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-img input[type="file"] {
+            display: none;
+        }
+
+        .profile-img .upload-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 50%;
+        }
+
+        .profile-img:hover .upload-overlay {
+            opacity: 1;
+        }
+
+        .profile-img .upload-overlay i {
+            font-size: 40px;
+            color: white;
+        }
+
+        .profile-img::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .profile-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile-title {
+            font-size: 16px;
+            color: var(--accent-color);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-section {
+            margin-bottom: 40px;
+        }
+
+        .sidebar-heading {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+            font-size: 14px;
+            transition: all 0.3s;
+            padding-left: 5px;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            color: var(--accent-color);
+        }
+
+        .contact-item i {
+            width: 35px;
+            font-size: 18px;
+            color: var(--secondary-color);
+        }
+
+        .skill-item {
+            margin-bottom: 25px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: 0 0 10px rgba(37, 117, 252, 0.5);
+        }
+
+        .skill-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        .language-item {
+            margin-bottom: 20px;
+        }
+
+        .language-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .language-level {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .section {
+            margin-bottom: 45px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 35px;
+            background: linear-gradient(180deg, var(--primary-color), var(--accent-color));
+            border-radius: 10px;
+        }
+
+        .content-card {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--secondary-color);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(106, 17, 203, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .content-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .content-card:hover::before {
+            opacity: 1;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .job-company {
+            font-size: 16px;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .job-date {
+            font-size: 14px;
+            color: #636e72;
+            background: var(--card-bg);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .job-description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+
+        .job-description ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .job-description li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .job-description li::marker {
+            color: var(--secondary-color);
+        }
+
+        .badge-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge-modern {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+            transition: all 0.3s;
+        }
+
+        .badge-modern:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+        }
+
+        .download-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, var(--accent-color), #ff8e53);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.5);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .download-btn, .theme-toggle {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .left-container {
+                flex: 0 0 350px;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .resume-container {
+                flex-direction: column;
+            }
+            .left-container {
+                flex: 1;
+            }
+            .profile-img {
+                width: 150px;
+                height: 150px;
+                font-size: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            .left-container, .right-container {
+                padding: 30px 20px;
+            }
+            .theme-toggle {
+                top: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            .download-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                font-size: 14px;
+            }
+            .job-header {
+                flex-direction: column;
+            }
+            .job-date {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="theme-icon"></i>
+    </button>
+
+    <div class="resume-container">
+        <!-- Left Container - Profile -->
+        <div class="left-container">
+           <div class="profile-section">
+                <div class="profile-img" onclick="document.getElementById('profileImageInput').click()" title="Click to upload your photo">
+                    <img id="profileImage" src="c:\Users\Mark Anthony\Downloads\clide.jfif" alt="Profile Picture">
+                    <div class="upload-overlay">
+                        <i class="fas fa-camera"></i>
+                        <div style="font-size: 12px; margin-top: 5px;">Upload Photo</div>
+                    </div>
+                    <input type="file" id="profileImageInput" accept="image/*">
+                </div>
+                <div class="profile-name">John Clide Buenaflor</div>
+                <div class="profile-title">Web Developer</div>
+            </div>
+
+            <!-- Contact -->
+            <div class="sidebar-section">
+                <div class="sidebar-heading">Contact</div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>johnclidebuenaflor1@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+639650689945</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>San Vicente Ilocos Sur</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <span>github.com/klaydd</span>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="sidebar-section">
+                <div class="sidebar-heading">Skills</div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Capcut Editing</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="95"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>World</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="90"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Video Editing</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="88"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="sidebar-section">
+                <div class="sidebar-heading">Languages</div>
+                <div class="language-item">
+                    <div class="language-name">English</div>
+                    <div class="language-level">Native</div>
+                </div>
+                <div class="language-item">
+                    <div class="language-name">Filipino</div>
+                    <div class="language-level">Professional</div>
+                </div>
+                <div class="language-item">
+                    <div class="language-name">Tagalog</div>
+                    <div class="language-level">Conversational</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Container - About Me and Experience -->
+        <div class="right-container">
+            <!-- About Me -->
+            <div class="section">
+                <h2 class="section-title">About Me</h2>
+                <p style="font-size: 15px; line-height: 1.8;">Passionate and creative web developer with a strong background in video editing and multimedia production. Currently pursuing a Bachelor of Science in Computer Science at Ilocos Sur Community College, I combine technical expertise with artistic vision to create engaging digital experiences. My hands-on experience through OJT programs has equipped me with practical skills in web development, content creation, and collaborative problem-solving.</p>
+            </div>
+
+            <!-- Work Experience -->
+            <div class="section">
+                <h2 class="section-title">Work Experience</h2>
+                
+                <div class="content-card">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">OJT Experience - Web Development</div>
+                            <div class="job-company">LGU SAN VICENTE</div>
+                        </div>
+                        <div class="job-date">2nd Year College</div>
+                    </div>
+                    <div class="job-description">
+                        <ul>
+                            <li>Assisted in maintaining and updating the local government unit's website and digital platforms</li>
+                            <li>Collaborated with IT staff to troubleshoot technical issues and improve system performance</li>
+                            <li>Created and edited multimedia content for public information campaigns</li>
+                            <li>Gained practical experience in government digital services and community outreach</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">OJT Experience - Administrative Support</div>
+                            <div class="job-company">POLICE STATION</div>
+                        </div>
+                        <div class="job-date">Senior High</div>
+                    </div>
+                    <div class="job-description">
+                        <ul>
+                            <li>Provided administrative and technical support to police station operations</li>
+                            <li>Assisted in organizing and digitizing records and documentation</li>
+                            <li>Supported community awareness programs through multimedia content creation</li>
+                            <li>Developed strong communication and professional skills in a structured environment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="content-card">
+                    <div class="job-title">Bachelor of Science in Computer Science</div>
+                    <div class="job-company">Ilocos Sur Community College</div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="section">
+                <h2 class="section-title">Certifications</h2>
+                <div class="badge-wrapper">
+                    <div class="badge-modern">
+                        <i class="fas fa-certificate"></i>
+                        Senior High Graduates
+                    </div>
+                    <div class="badge-modern">
+                        <i class="fas fa-certificate"></i>
+                        Certificate of Completion
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Button -->
+    <button class="download-btn" onclick="window.print()">
+        <i class="fas fa-download"></i>
+        Download PDF
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            const currentTheme = html.getAttribute('data-theme');
+            
+            if (currentTheme === 'dark') {
+                html.removeAttribute('data-theme');
+                themeIcon.className = 'fas fa-moon';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            }
+        }
+
+        // Profile Image Upload
+        document.getElementById('profileImageInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const img = document.getElementById('profileImage');
+                    const icon = document.getElementById('defaultIcon');
+                    img.src = event.target.result;
+                    img.style.display = 'block';
+                    icon.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate skill bars
+            setTimeout(() => {
+                const skills = document.querySelectorAll('.skill-fill');
+                skills.forEach(skill => {
+                    const width = skill.getAttribute('data-width');
+                    skill.style.width = width + '%';
+                });
+            }, 300);
+
+            // Animate content cards on scroll
+            const cards = document.querySelectorAll('.content-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
